@@ -148,6 +148,28 @@
             box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
         }
 
+        /* Mobile Nav Toggle Button */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 28px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 100%;
+            height: 3px;
+            background-color: var(--dark);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
         /* Hero Section */
         .hero {
             background: #ffffff;
@@ -346,7 +368,7 @@
         /* Courses Grid */
         .courses-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 30px;
         }
 
@@ -403,7 +425,7 @@
         /* Gallery Grid */
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 20px;
         }
 
@@ -570,11 +592,99 @@
             transform: translateY(0);
         }
 
-        /* Responsive Design */
+        /* ==========================================
+       RESPONSIVE DESIGN (MOBILE & TABLET OPTIMIZATIONS)
+       ========================================== */
+        @media (max-width: 992px) {
+            .hero-container {
+                gap: 30px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.3rem;
+            }
+
+            .director-card {
+                padding: 30px;
+                gap: 30px;
+            }
+        }
+
         @media (max-width: 768px) {
+            section {
+                padding: 45px 0;
+            }
+
+            .section-title {
+                margin-bottom: 30px;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            /* Mobile Navigation Drawer */
+            .menu-toggle {
+                display: flex;
+            }
+
+            .menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 6px);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(6px, -7px);
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: #ffffff;
+                flex-direction: column;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease, box-shadow 0.3s ease;
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                max-height: 380px;
+                padding: 15px 0 25px 0;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 12px 20px;
+                font-size: 1.05rem;
+            }
+
+            .btn-nav {
+                display: inline-block;
+                margin-top: 10px;
+                width: 80%;
+            }
+
+            /* Hero Mobile Layout */
+            .hero {
+                padding: 35px 0 45px;
+            }
+
             .hero-container {
                 flex-direction: column-reverse;
                 text-align: center;
+                gap: 25px;
             }
 
             .hero-text {
@@ -582,26 +692,77 @@
             }
 
             .hero-text h1 {
-                font-size: 2.1rem;
+                font-size: 1.85rem;
             }
 
-            .director-card {
-                flex-direction: column;
+            .hero-text p {
+                font-size: 1rem;
+                margin-bottom: 20px;
+            }
+
+            .hero-image img {
+                height: 260px;
+            }
+
+            .btn-primary {
+                width: 100%;
+                padding: 14px 20px;
                 text-align: center;
             }
 
-            .contact-wrapper {
-                grid-template-columns: 1fr;
+            /* Director Section Mobile */
+            .director-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px 20px;
             }
 
-            .nav-links {
-                gap: 15px;
-                font-size: 0.9rem;
+            .director-image img {
+                width: 160px;
+                height: 160px;
             }
 
+            .director-message blockquote {
+                border-left: none;
+                border-top: 3px solid var(--secondary);
+                padding-left: 0;
+                padding-top: 15px;
+                font-size: 0.98rem;
+            }
+
+            /* Gallery Mobile Caption Always Visible */
             .gallery-caption {
                 transform: translateY(0);
-                background: rgba(15, 23, 42, 0.75);
+                background: rgba(15, 23, 42, 0.85);
+            }
+
+            /* Contact Wrapper Mobile */
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                padding: 25px 20px;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .logo span {
+                font-size: 1.15rem;
+            }
+
+            .logo img {
+                height: 38px;
+            }
+
+            .hero-text h1 {
+                font-size: 1.6rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -617,7 +778,14 @@
                     <img src="logo.png" alt="Prerna Classes Logo">
                     <span>PRERNA CLASSES</span>
                 </a>
-                <ul class="nav-links">
+                
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <ul class="nav-links" id="navLinks">
                     <li><a href="#home">Home</a></li>
                     <li><a href="#about">About</a></li>
                     <li><a href="#director">Director's Note</a></li>
@@ -842,6 +1010,23 @@
 
     <!-- JAVASCRIPT -->
     <script>
+        // Mobile Navigation Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link on mobile
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
         // Intersection Observer for Scroll Animations
         const observerOptions = {
             root: null,
