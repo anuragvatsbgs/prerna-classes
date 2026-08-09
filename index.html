@@ -479,6 +479,38 @@
             transform: translateY(0);
         }
 
+        /* WhatsApp Channel Section */
+        .whatsapp-channel-card {
+            background: #ffffff;
+            border: 2px dashed #25D366;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-channel-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .btn-channel {
+            display: inline-block;
+            background-color: #25D366;
+            color: #ffffff !important;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-channel:hover {
+            background-color: #1eb954;
+            transform: translateY(-2px);
+        }
+
         /* Contact & Form */
         .contact-wrapper {
             display: grid;
@@ -958,6 +990,24 @@
                     <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80" alt="Personal Doubt Clearing">
                     <div class="gallery-caption">Personal Doubt Clearing</div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHATSAPP CHANNEL PROMO SECTION -->
+    <section id="whatsapp-channel" style="background-color: #ffffff;" class="reveal">
+        <div class="container">
+            <div class="whatsapp-channel-card">
+                <h3 style="color: #0f172a; margin-bottom: 8px; font-size: 1.5rem;">📢 Follow PRERNA CLASSES on WhatsApp</h3>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 20px;">Scan the QR code below or click the button to join our official channel for real-time announcements, schedules, and study material!</p>
+                
+                <div style="margin-bottom: 20px;">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://whatsapp.com/channel/0029VbDEFfxDuMRncoJ7df2a" alt="Prerna Classes WhatsApp Channel QR Code" style="border-radius: 8px; border: 1px solid #cbd5e1; padding: 6px; background: #fff;">
+                </div>
+
+                <a href="https://whatsapp.com/channel/0029VbDEFfxDuMRncoJ7df2a" target="_blank" class="btn-channel">
+                    Join WhatsApp Channel
+                </a>
             </div>
         </div>
     </section>
