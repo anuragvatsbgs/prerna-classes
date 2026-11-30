@@ -1,1168 +1,1569 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prerna Classes | Building Bright Futures</title>
-    <style>
-        /* ==========================================
-       CSS STYLES & ANIMATIONS
-       ========================================== */
-        :root {
-            --primary: #1e40af;
-            /* Deep Royal Blue */
-            --primary-hover: #1e3a8a;
-            --secondary: #f59e0b;
-            /* Warm Accent Amber */
-            --dark: #0f172a;
-            /* Slate Dark Background */
-            --light: #f8fafc;
-            /* Light Gray Background */
-            --text: #334155;
-            /* Body Text */
-            --card-bg: #ffffff;
-            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
-            --shadow-hover: 0 20px 30px -10px rgba(30, 64, 175, 0.2);
-            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    <meta name="description"
+        content="Prerna Classes, Begusarai — structured academic coaching for Classes 6–12 and practical Computer Science training in Python and SQL.">
+    <meta name="theme-color" content="#102a56">
+    <meta name="robots" content="index, follow">
+    <title>Prerna Classes | Prerna Classes | Quality Coaching & Computer Science in Begusarai</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ignou: {
+                            blue: '#00539C',     /* IGNOU Classic Primary Blue */
+                            darkblue: '#003366', /* IGNOU Header Deep Navy */
+                            lightbg: '#F0F4F8',  /* Academic Background Tint */
+                            hover: '#003F77',    /* Button Hover State */
+                            gold: '#FFB800',     /* IGNOU Crest Gold Accent */
+                            red: '#D32F2F',      /* Important Notice / Important Red */
+                            border: '#CBD5E1',   /* Clean Line Borders */
+                            textdark: '#1E293B', /* Standard Body Text */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Merriweather', 'Georgia', 'serif'],
+                        mono: ['Fira Code', 'Consolas', 'monospace'],
+                    }
+                }
+            }
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+    </script>
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Custom Font Sizers Accessibility Variables */
+        :root {
+            --base-font-size: 100%;
         }
 
         html {
-            scroll-behavior: smooth;
+            font-size: var(--base-font-size);
+        }
+
+        /* IGNOU Style Ticker Marquee Keyframes */
+        @keyframes marquee {
+            0% {
+                transform: translateX(0%);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 32s linear infinite;
+        }
+
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* IGNOU Custom Academic Scrollbar */
+        ::-webkit-scrollbar {
+            width: 9px;
+            height: 9px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #003366;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #00539C;
+            border: 2px solid #003366;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FFB800;
+        }
+
+        /* IGNOU Quick Link Badge Hover Effect */
+        .ignou-card-hover {
+            transition: all 0.25s ease-in-out;
+        }
+
+        .ignou-card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -5px rgba(0, 83, 156, 0.15);
+        }
+    </style>
+
+    <style id="professional-refresh">
+        :root {
+            --pc-navy: #102a56;
+            --pc-blue: #1d4ed8;
+            --pc-blue-deep: #173b78;
+            --pc-gold: #f3b63f;
+            --pc-ink: #17243a;
+            --pc-muted: #64748b;
+            --pc-line: #e2e8f0;
+            --pc-surface: #f5f8fc;
+        }
+
+        html {
+            scroll-padding-top: 76px;
         }
 
         body {
-            font-family: var(--font-family);
-            color: var(--text);
-            background-color: var(--light);
-            line-height: 1.6;
-            overflow-x: hidden;
+            color: var(--pc-ink) !important;
+            background: #f7f9fc !important;
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+            line-height: 1.65;
         }
 
-        /* Container */
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 20px;
+        ::selection {
+            background: #dbeafe;
+            color: var(--pc-navy);
         }
 
-        /* Navigation */
+        :focus-visible {
+            outline: 3px solid #f3b63f !important;
+            outline-offset: 3px;
+        }
+
         header {
-            background-color: #ffffff;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
+            border-bottom: 3px solid var(--pc-blue) !important;
+        }
+
+        header>div {
+            padding-top: 18px !important;
+            padding-bottom: 18px !important;
         }
 
         nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 0;
+            background: var(--pc-navy) !important;
+            border-bottom: 0 !important;
         }
 
-        /* Logo Image & Text Alignment */
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            transition: transform 0.3s ease;
+        nav a,
+        nav button {
+            transition: background .2s ease, color .2s ease;
         }
 
-        .logo:hover {
-            transform: scale(1.02);
+        nav a:hover,
+        nav button:hover {
+            background: rgba(255, 255, 255, .12) !important;
         }
 
-        .logo img {
-            height: 45px;
-            width: auto;
-            display: block;
-        }
-
-        .logo span {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--primary);
-            letter-spacing: 0.5px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 20px;
-            list-style: none;
-            align-items: center;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text);
-            font-weight: 600;
-            position: relative;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a:not(.btn-nav):not(.btn-login)::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 0;
-            background-color: var(--primary);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:not(.btn-nav):not(.btn-login):hover::after {
-            width: 100%;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        /* Enroll Button */
-        .btn-nav {
-            background-color: var(--primary);
-            color: #ffffff !important;
-            padding: 8px 18px;
-            border-radius: 6px;
-            transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease !important;
-        }
-
-        .btn-nav:hover {
-            background-color: var(--primary-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
-        }
-
-        /* Login Button */
-        .btn-login {
-            border: 2px solid var(--primary);
-            color: var(--primary) !important;
-            padding: 6px 16px;
-            border-radius: 6px;
-            font-weight: 700 !important;
-            transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease !important;
-        }
-
-        .btn-login:hover {
-            background-color: var(--primary);
-            color: #ffffff !important;
-            transform: translateY(-2px);
-        }
-
-        /* Mobile Nav Toggle Button */
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 28px;
-            height: 21px;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            padding: 0;
-            z-index: 1001;
-        }
-
-        .menu-toggle span {
-            width: 100%;
-            height: 3px;
-            background-color: var(--dark);
-            border-radius: 2px;
-            transition: all 0.3s ease;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: #ffffff;
-            padding: 60px 0;
-            border-bottom: 1px solid #e2e8f0;
-            overflow: hidden;
-        }
-
-        .hero-container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 40px;
-        }
-
-        .hero-text {
-            flex: 1;
-            text-align: left;
-            animation: fadeInTranslate 1s var(--transition-smooth) forwards;
-        }
-
-        .hero-text h1 {
-            font-size: 2.8rem;
-            color: var(--dark);
-            margin-bottom: 20px;
-            line-height: 1.2;
-        }
-
-        .hero-text p {
-            font-size: 1.15rem;
-            color: var(--text);
-            margin-bottom: 30px;
-        }
-
-        .hero-image {
-            flex: 1;
-            animation: fadeInTranslateRight 1s var(--transition-smooth) forwards;
-        }
-
-        .hero-image img {
-            width: 100%;
-            height: 380px;
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .hero-image img:hover {
-            transform: scale(1.02);
-        }
-
-        .btn-primary {
-            display: inline-block;
-            background-color: var(--secondary);
-            color: #ffffff;
-            padding: 14px 32px;
-            text-decoration: none;
-            font-weight: 700;
-            border-radius: 6px;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .btn-primary:hover {
-            background-color: #d97706;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
-        }
-
-        /* Shimmer Effect for Buttons */
-        .btn-primary::before, .btn-submit::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            transition: left 0.7s ease;
-        }
-
-        .btn-primary:hover::before, .btn-submit:hover::before {
-            left: 100%;
-        }
-
-        /* Section General */
         section {
-            padding: 70px 0;
+            scroll-margin-top: 78px;
         }
 
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
+        #home {
+            padding-top: 42px !important;
+            padding-bottom: 42px !important;
+            background: linear-gradient(135deg, #eef4ff 0%, #ffffff 58%, #f8fafc 100%) !important;
         }
 
-        .section-title h2 {
-            font-size: 2.2rem;
-            color: var(--dark);
-            margin-bottom: 10px;
+        #ignouHeroSlider {
+            border: 0 !important;
+            border-radius: 16px !important;
+            box-shadow: 0 18px 45px rgba(16, 42, 86, .16);
         }
 
-        .section-title p {
-            color: #64748b;
+        #ignouHeroSlider img {
+            filter: saturate(.92);
         }
 
-        /* Director's Message Section */
-        .director-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-            padding: 40px;
-            display: flex;
-            align-items: center;
-            gap: 40px;
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        #ignouHeroSlider>div>div>div {
+            padding: 30px !important;
         }
 
-        .director-card:hover {
+        .ignou-card-hover,
+        .ignou-card-hover:hover {
+            border-radius: 14px !important;
+        }
+
+        .ignou-card-hover:hover {
             transform: translateY(-5px);
-            box-shadow: var(--shadow-hover);
+            box-shadow: 0 16px 30px rgba(16, 42, 86, .10);
         }
 
-        .director-image {
-            flex-shrink: 0;
-            text-align: center;
+        #circulars,
+        #programs {
+            background: var(--pc-surface) !important;
         }
 
-        .director-image img {
-            width: 220px;
-            height: 220px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid var(--primary);
-            box-shadow: var(--shadow);
-            transition: transform 0.4s ease;
+        #director>div>div,
+        #programs .grid>div,
+        #circulars .lg\:col-span-8,
+        #admission-form .lg\:col-span-7 {
+            border-radius: 16px !important;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, .06) !important;
         }
 
-        .director-card:hover .director-image img {
-            transform: scale(1.05);
+        #programs .grid>div {
+            border: 1px solid var(--pc-line) !important;
+            border-top: 4px solid var(--pc-blue) !important;
+            transition: transform .25s ease, box-shadow .25s ease;
         }
 
-        .director-info h3 {
-            font-size: 1.4rem;
-            color: var(--dark);
-            margin-top: 12px;
+        #programs .grid>div:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 38px rgba(15, 23, 42, .10) !important;
         }
 
-        .director-info span {
-            font-size: 0.95rem;
-            color: #64748b;
-            font-weight: 600;
+        #cslab {
+            background: linear-gradient(135deg, #0c1d3d, #173b78) !important;
         }
 
-        .director-message {
-            flex-grow: 1;
+        #cslab .bg-slate-950 {
+            box-shadow: 0 22px 55px rgba(0, 0, 0, .28);
         }
 
-        .director-message blockquote {
-            font-style: italic;
-            font-size: 1.05rem;
-            color: #475569;
-            border-left: 4px solid var(--secondary);
-            padding-left: 20px;
-            margin-bottom: 15px;
+        #admission-form input,
+        #admission-form select,
+        #admission-form textarea {
+            border-radius: 9px;
+            border-color: #cbd5e1;
+            min-height: 44px;
         }
 
-        /* Features Grid */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 25px;
-        }
-
-        .feature-card {
-            background: var(--card-bg);
-            padding: 30px 20px;
-            border-radius: 10px;
-            box-shadow: var(--shadow);
-            text-align: center;
-            border-top: 4px solid var(--primary);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .feature-card h3 {
-            margin-bottom: 12px;
-            color: var(--dark);
-        }
-
-        /* Courses Grid */
-        .courses-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-
-        .course-card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .course-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .course-header {
-            background-color: var(--primary);
-            color: #ffffff;
-            padding: 20px;
-            transition: background-color 0.3s ease;
-        }
-
-        .course-card:hover .course-header {
-            background-color: var(--primary-hover);
-        }
-
-        .course-body {
-            padding: 25px;
-            flex-grow: 1;
-        }
-
-        .course-body ul {
-            list-style: none;
-            margin-top: 15px;
-        }
-
-        .course-body ul li {
-            margin-bottom: 10px;
-            padding-left: 20px;
-            position: relative;
-        }
-
-        .course-body ul li::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: var(--primary);
-            font-weight: bold;
-        }
-
-        /* Gallery Grid */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-        }
-
-        .gallery-item {
-            position: relative;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            height: 220px;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s var(--transition-smooth);
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.12);
-        }
-
-        .gallery-caption {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(15, 23, 42, 0.9));
-            color: #ffffff;
-            padding: 15px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            transform: translateY(100%);
-            transition: transform 0.3s var(--transition-smooth);
-        }
-
-        .gallery-item:hover .gallery-caption {
-            transform: translateY(0);
-        }
-
-        /* WhatsApp Channel Section */
-        .whatsapp-channel-card {
-            background: #ffffff;
-            border: 2px dashed #25D366;
-            border-radius: 12px;
-            padding: 30px 20px;
-            text-align: center;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s ease;
-        }
-
-        .whatsapp-channel-card:hover {
-            transform: translateY(-4px);
-        }
-
-        .btn-channel {
-            display: inline-block;
-            background-color: #25D366;
-            color: #ffffff !important;
-            text-decoration: none;
-            font-weight: 700;
-            padding: 12px 24px;
-            border-radius: 6px;
-            font-size: 1rem;
-            transition: background-color 0.3s ease, transform 0.2s ease;
-        }
-
-        .btn-channel:hover {
-            background-color: #1eb954;
-            transform: translateY(-2px);
-        }
-
-        /* Contact & Form */
-        .contact-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            background: var(--card-bg);
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-family: inherit;
-            font-size: 1rem;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
+        #admission-form input:focus,
+        #admission-form select:focus,
+        #admission-form textarea:focus {
+            border-color: var(--pc-blue);
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, .12);
             outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15);
         }
 
-        .btn-submit {
-            width: 100%;
-            background-color: #25D366; /* WhatsApp Green */
-            color: #ffffff;
-            border: none;
-            padding: 14px;
-            border-radius: 6px;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+        a,
+        button {
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .btn-submit:hover {
-            background-color: #1eb954;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
+        a[class*="bg-ignou-blue"],
+        a[class*="bg-ignou-darkblue"],
+        a[class*="bg-ignou-gold"],
+        button[class*="bg-ignou-blue"] {
+            border-radius: 9px !important;
+            transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
         }
 
-        .alert-success {
-            display: none;
-            background-color: #dcfce7;
-            color: #15803d;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 20px;
-            text-align: center;
-            font-weight: 600;
-            animation: fadeIn 0.4s ease;
+        a[class*="bg-ignou-blue"]:hover,
+        a[class*="bg-ignou-darkblue"]:hover,
+        a[class*="bg-ignou-gold"]:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(15, 23, 42, .14);
         }
 
-        /* Footer */
         footer {
-            background-color: var(--dark);
-            color: #94a3b8;
-            padding: 40px 0 20px;
-            text-align: center;
+            background: #0b1b35 !important;
+            border-top: 3px solid var(--pc-gold) !important;
         }
 
-        /* KEYFRAME ANIMATIONS */
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+        footer a:hover {
+            color: #f3b63f !important;
         }
 
-        @keyframes fadeInTranslate {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInTranslateRight {
-            from {
-                opacity: 0;
-                transform: translateX(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        /* Scroll-Trigger Classes */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.8s var(--transition-smooth), transform 0.8s var(--transition-smooth);
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ==========================================
-       RESPONSIVE DESIGN (MOBILE & TABLET OPTIMIZATIONS)
-       ========================================== */
-        @media (max-width: 992px) {
-            .hero-container {
-                gap: 30px;
+        @media (max-width: 767px) {
+            header>div {
+                padding-top: 14px !important;
+                padding-bottom: 14px !important;
             }
 
-            .hero-text h1 {
-                font-size: 2.3rem;
+            header a {
+                gap: 10px !important;
             }
 
-            .director-card {
-                padding: 30px;
-                gap: 30px;
+            header img {
+                max-height: 58px;
+            }
+
+            header h1 {
+                font-size: 1.35rem !important;
+            }
+
+            header p {
+                font-size: .62rem !important;
+                line-height: 1.45;
+            }
+
+            #home {
+                padding-top: 22px !important;
+                padding-bottom: 22px !important;
+            }
+
+            #ignouHeroSlider {
+                height: 310px !important;
+            }
+
+            #ignouHeroSlider h2 {
+                font-size: 1.35rem !important;
+                line-height: 1.25;
+            }
+
+            section.py-16 {
+                padding-top: 3.5rem !important;
+                padding-bottom: 3.5rem !important;
             }
         }
 
-        @media (max-width: 768px) {
-            section {
-                padding: 45px 0;
-            }
+        @media (prefers-reduced-motion: reduce) {
 
-            .section-title {
-                margin-bottom: 30px;
-            }
-
-            .section-title h2 {
-                font-size: 1.8rem;
-            }
-
-            /* Mobile Navigation Drawer */
-            .menu-toggle {
-                display: flex;
-            }
-
-            .menu-toggle.active span:nth-child(1) {
-                transform: rotate(45deg) translate(5px, 6px);
-            }
-
-            .menu-toggle.active span:nth-child(2) {
-                opacity: 0;
-            }
-
-            .menu-toggle.active span:nth-child(3) {
-                transform: rotate(-45deg) translate(6px, -7px);
-            }
-
-            .nav-links {
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background-color: #ffffff;
-                flex-direction: column;
-                gap: 0;
-                max-height: 0;
-                overflow: hidden;
-                transition: max-height 0.4s ease, box-shadow 0.3s ease;
-                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            }
-
-            .nav-links.active {
-                max-height: 440px;
-                padding: 15px 0 25px 0;
-            }
-
-            .nav-links li {
-                width: 100%;
-                text-align: center;
-            }
-
-            .nav-links a {
-                display: block;
-                padding: 12px 20px;
-                font-size: 1.05rem;
-            }
-
-            .btn-nav, .btn-login {
-                display: inline-block !important;
-                margin-top: 10px;
-                width: 80%;
-            }
-
-            /* Hero Mobile Layout */
-            .hero {
-                padding: 35px 0 45px;
-            }
-
-            .hero-container {
-                flex-direction: column-reverse;
-                text-align: center;
-                gap: 25px;
-            }
-
-            .hero-text {
-                text-align: center;
-            }
-
-            .hero-text h1 {
-                font-size: 1.85rem;
-            }
-
-            .hero-text p {
-                font-size: 1rem;
-                margin-bottom: 20px;
-            }
-
-            .hero-image img {
-                height: 260px;
-            }
-
-            .btn-primary {
-                width: 100%;
-                padding: 14px 20px;
-                text-align: center;
-            }
-
-            /* Director Section Mobile */
-            .director-card {
-                flex-direction: column;
-                text-align: center;
-                padding: 25px 20px;
-            }
-
-            .director-image img {
-                width: 160px;
-                height: 160px;
-            }
-
-            .director-message blockquote {
-                border-left: none;
-                border-top: 3px solid var(--secondary);
-                padding-left: 0;
-                padding-top: 15px;
-                font-size: 0.98rem;
-            }
-
-            /* Gallery Mobile Caption Always Visible */
-            .gallery-caption {
-                transform: translateY(0);
-                background: rgba(15, 23, 42, 0.85);
-            }
-
-            /* Contact Wrapper Mobile */
-            .contact-wrapper {
-                grid-template-columns: 1fr;
-                padding: 25px 20px;
-                gap: 30px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .container {
-                padding: 0 15px;
-            }
-
-            .logo span {
-                font-size: 1.15rem;
-            }
-
-            .logo img {
-                height: 38px;
-            }
-
-            .hero-text h1 {
-                font-size: 1.6rem;
-            }
-
-            .gallery-grid {
-                grid-template-columns: 1fr;
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
             }
         }
     </style>
+
 </head>
 
-<body>
+<body class="font-sans text-ignou-textdark bg-[#f8fafc] antialiased selection:bg-ignou-blue selection:text-white">
 
-    <!-- NAVIGATION -->
-    <header>
-        <div class="container">
-            <nav>
-                <a href="#" class="logo">
-                    <img src="logo.png" alt="Prerna Classes Logo">
-                    <span>PRERNA CLASSES</span>
+    <!-- ==========================================
+         1. TOP GOVT / UNIVERSITY ACCREDITATION & ACCESSIBILITY BAR
+         ========================================== -->
+    <div class="bg-ignou-darkblue text-slate-100 text-xs border-b border-ignou-blue">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap justify-between items-center gap-2">
+
+            <!-- Left: Govt / University Accreditation Tag -->
+            <div class="flex items-center space-x-3 text-[11px]">
+                <span
+                    class="bg-ignou-blue text-white font-bold px-2 py-0.5 rounded border border-blue-400/30 flex items-center gap-1.5">
+                    <i class="fa-solid fa-university text-ignou-gold"></i> COACHING & LEARNING CENTRE
+                </span>
+                <span class="hidden md:inline-block text-slate-200">Centre ID: <strong
+                        class="text-ignou-gold">PC-851129</strong></span>
+                <span class="hidden lg:inline-block text-slate-400">|</span>
+                <span class="hidden lg:inline-block text-slate-300"><i
+                        class="fa-solid fa-graduation-cap text-slate-400"></i> Academic Learning & Skill
+                    Development</span>
+            </div>
+
+            <!-- Right: Font Resizer & Portal Quick Links -->
+            <div class="flex items-center space-x-4 text-[11px]">
+                <!-- Accessibility Controls -->
+                <div class="flex items-center space-x-1 bg-ignou-blue/80 px-2 py-0.5 rounded border border-slate-600">
+                    <span class="text-slate-300 text-[10px] mr-1">Font:</span>
+                    <button id="btnFontDec" class="px-1.5 py-0.2 hover:bg-ignou-red rounded text-[10px] font-bold"
+                        title="Decrease Font Size">A-</button>
+                    <button id="btnFontReset" class="px-1.5 py-0.2 hover:bg-slate-700 rounded text-[10px] font-bold"
+                        title="Reset Font Size">A</button>
+                    <button id="btnFontInc" class="px-1.5 py-0.2 hover:bg-emerald-600 rounded text-[10px] font-bold"
+                        title="Increase Font Size">A+</button>
+                </div>
+
+                <a href="#circulars" class="hover:text-ignou-gold transition-colors flex items-center gap-1">
+                    <i class="fa-solid fa-bullhorn text-ignou-gold"></i> Notifications
                 </a>
-                
-                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
 
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#director">Director's Note</a></li>
-                    <li><a href="#courses">Courses</a></li>
-                    <li><a href="#gallery">Gallery</a></li>
-                    <li><a href="#contact" class="btn-nav">Enroll Now</a></li>
-                    <li><a href="https://anuragvatsbgs.pythonanywhere.com/login/?target=client" class="btn-login">Login</a></li>
-                </ul>
-            </nav>
+                <a href="https://anuragvatsbgs.pythonanywhere.com/login/?target=client" target="_blank"
+                    rel="noopener noreferrer"
+                    class="bg-ignou-gold text-ignou-darkblue hover:bg-yellow-400 px-2.5 py-0.5 rounded font-extrabold transition-all shadow flex items-center gap-1 border border-amber-300">
+                    <i class="fa-solid fa-lock text-[10px]"></i> Student Portal Login
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         2. IGNOU DUAL LOGO INSTITUTIONAL HEADER
+         ========================================== -->
+    <header class="bg-white border-b-4 border-ignou-blue shadow-sm relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+
+                <!-- Left: Brand Logo & Institute Identity -->
+                <a href="#" class="flex items-center space-x-4 text-center sm:text-left group">
+                    <img src="logo.png" alt="Prerna Classes Logo"
+                        class="h-16 sm:h-20 w-auto object-contain transition-transform group-hover:scale-105"
+                        onerror="this.src='https://placehold.co/120x120/003366/ffffff?text=PC+LOGO'">
+                    <div class="border-l-2 border-ignou-blue pl-4">
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                            <h1
+                                class="font-serif text-2xl sm:text-3xl font-black text-ignou-darkblue tracking-tight uppercase">
+                                PRERNA CLASSES
+                            </h1>
+                            <span
+                                class="bg-ignou-red text-white text-[10px] font-black px-2 py-0.5 rounded tracking-wider uppercase">
+                                BEGUSARAI
+                            </span>
+                        </div>
+                        <p class="text-xs font-serif font-bold text-ignou-blue tracking-wider uppercase mt-0.5">
+                            BELIEVE • LEARN • SUCCEED </p>
+                        <p class="text-[11px] text-slate-500 font-medium mt-0.5">
+                            E-mail: anuragvatsbgs@outlook.com | <span class="font-bold text-ignou-darkblue">Mobile No:
+                                8102188049</span>
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Right: Motto Badge & Official Helpdesk Contacts -->
+                <div class="hidden lg:flex items-center space-x-6 text-xs border-l border-slate-200 pl-6">
+                    <div class="text-right">
+                        <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Sarvodaya
+                            Nagar, Begusarai-851129, Bihar</span>
+                        <span class="font-serif font-extrabold text-sm text-ignou-blue block tracking-tight"></span>
+                        <span class="text-[10px] text-slate-500">Founded by Anurag Sir (BSC, MCA, B.Ed)</span>
+                    </div>
+
+                    <div
+                        class="flex items-center space-x-3 bg-ignou-lightbg p-2.5 rounded-lg border border-ignou-blue/20">
+                        <div
+                            class="w-9 h-9 rounded-full bg-ignou-darkblue text-ignou-gold flex items-center justify-center text-sm shadow">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] font-bold text-slate-500 uppercase">Admission Helpline</span>
+                            <a href="tel:+918102188049"
+                                class="font-black text-ignou-darkblue hover:text-ignou-red text-sm transition-colors">
+                                +91 8102188049
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </header>
 
-    <!-- HERO SECTION WITH COVER PHOTO -->
-    <section class="hero" id="home">
-        <div class="container hero-container">
-            <div class="hero-text">
-                <h1>Empowering Minds for Academic Excellence</h1>
-                <p>Interactive learning, expert mentorship, and concept clarity designed to help students excel in school and competitive exams.</p>
-                <a href="#contact" class="btn-primary">Book a Free Demo Class</a>
-            </div>
-            <div class="hero-image">
-                <img src="home.jpg" alt="Students studying in classroom">
+    <!-- ==========================================
+         3. ANNOUNCEMENT TICKER / MARQUEE BAR
+         ========================================== -->
+    <div
+        class="bg-amber-50 border-b border-amber-200 text-slate-900 text-xs py-1.5 overflow-hidden relative flex items-center shadow-inner">
+        <div
+            class="bg-ignou-red text-white font-extrabold px-3 py-1 text-[11px] uppercase tracking-wider shrink-0 z-10 flex items-center gap-1.5 shadow-md">
+            <i class="fa-solid fa-bell animate-bounce text-ignou-gold"></i> Latest Circulars
+        </div>
+        <div class="overflow-hidden w-full relative">
+            <div class="animate-marquee space-x-10 font-medium">
+                <span class="inline-flex items-center text-ignou-darkblue">
+                    <i class="fa-solid fa-circle-dot text-ignou-red mr-1.5 text-[10px]"></i>
+                    <strong>ADMISSION NOTICE (2026-27):</strong> Enrollment active for Classes 6th to 12th & CS
+                    Python/SQL Special Batches!
+                </span>
+                <span class="inline-flex items-center text-ignou-darkblue">
+                    <i class="fa-solid fa-circle-dot text-ignou-blue mr-1.5 text-[10px]"></i>
+                    <strong>DIRECTOR'S SPECIAL CS LAB:</strong> Practical Python coding & SQL database query workshops
+                    held every Saturday under Anurag Sir.
+                </span>
+                <span class="inline-flex items-center text-ignou-darkblue">
+                    <i class="fa-solid fa-circle-dot text-emerald-600 mr-1.5 text-[10px]"></i>
+                    <strong>STUDENT PORTAL:</strong> Registered scholars can now view test marks & attendance status on
+                    the client portal.
+                </span>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- DIRECTOR'S MESSAGE SECTION -->
-    <section id="director" style="background-color: #f8fafc;" class="reveal">
-        <div class="container">
-            <div class="section-title">
-                <h2>Director's Message</h2>
-                <p>Guiding students towards knowledge, discipline, and success.</p>
-            </div>
-            <div class="director-card">
-                <div class="director-image">
-                    <img src="director.png" alt="Director Photo">
-                    <div class="director-info">
-                        <h3>ANURAG SIR</h3>
-                        <span>Founder & Director</span>
-                    </div>
-                </div>
-                <div class="director-message">
-                    <blockquote>
-                        "Education is not just about memorizing facts; it is about building strong conceptual foundations and developing critical thinking. At Prerna Classes, our goal is to nurture every student's individual potential with personal care, structured guidance, and disciplined learning."
-                    </blockquote>
-                    <p>We are dedicated to providing a supportive academic environment where students gain both the confidence and competence required to achieve top marks in school exams and beyond.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- ==========================================
+         4. MULTI-TIER FORMAL NAVIGATION MENU BAR
+         ========================================== -->
+    <nav class="sticky top-0 z-50 bg-ignou-darkblue text-white shadow-md border-b-2 border-ignou-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
 
-    <!-- FEATURES SECTION -->
-    <section id="about" class="reveal">
-        <div class="container">
-            <div class="section-title">
-                <h2>Why Choose Prerna Classes?</h2>
-                <p>We provide personalized attention to help every student thrive.</p>
-            </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <h3>Expert Faculty</h3>
-                    <p>Experienced subject teachers committed to clear concepts and thorough preparation.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>Small Batch Size</h3>
-                    <p>Limited students per class ensuring personal guidance and active doubt clearing.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>Regular Assessment</h3>
-                    <p>Weekly tests, continuous tracking, and performance reports for parents.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>Structured Material</h3>
-                    <p>High-quality revision notes, topic worksheets, and solved question banks.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+            <!-- Desktop Links Grid -->
+            <div class="hidden lg:flex items-center space-x-1 font-semibold text-xs tracking-wide">
+                <a href="#home"
+                    class="px-3 py-3 hover:bg-ignou-blue transition-colors border-r border-slate-700/60 flex items-center gap-1.5">
+                    <i class="fa-solid fa-house text-ignou-gold"></i> Home
+                </a>
 
-    <!-- COURSES SECTION -->
-    <section id="courses" style="background-color: #f1f5f9;" class="reveal">
-        <div class="container">
-            <div class="section-title">
-                <h2>Our Courses</h2>
-                <p>Comprehensive programs tailored for academic success.</p>
-            </div>
-            <div class="courses-grid">
-                <div class="course-card">
-                    <div class="course-header">
-                        <h3>Middle School Program</h3>
-                        <p>Classes 6th to 8th</p>
-                    </div>
-                    <div class="course-body">
-                        <p>Focuses on strong fundamentals in key subjects.</p>
-                        <ul>
-                            <li>Mathematics, Science & Computer Science</li>
-                            <li>Concept Building & Homework Assistance</li>
-                            <li>Weekly Practice Sheets</li>
-                        </ul>
+                <!-- Dropdown: About Us -->
+                <div class="relative group border-r border-slate-700/60">
+                    <button class="px-3 py-3 hover:bg-ignou-blue transition-colors flex items-center gap-1">
+                        About Prerna <i class="fa-solid fa-chevron-down text-[10px] ml-0.5 text-slate-300"></i>
+                    </button>
+                    <div
+                        class="absolute left-0 top-full w-64 bg-white text-slate-800 shadow-2xl rounded-b-md hidden group-hover:block border-t-2 border-ignou-gold z-50 py-1">
+                        <a href="#director"
+                            class="block px-4 py-2 hover:bg-ignou-lightbg hover:text-ignou-blue border-b border-slate-100">
+                            <strong class="block text-xs text-ignou-darkblue">Director's Desk</strong>
+                            <span class="text-[10px] text-slate-500">Message from Anurag Sir (MCA IGNOU)</span>
+                        </a>
+                        <a href="#about" class="block px-4 py-2 hover:bg-ignou-lightbg hover:text-ignou-blue">
+                            <strong class="block text-xs text-ignou-darkblue">Begusarai Study Center</strong>
+                            <span class="text-[10px] text-slate-500">Academic Infrastructure & History</span>
+                        </a>
                     </div>
                 </div>
 
-                <div class="course-card">
-                    <div class="course-header">
-                        <h3>High School Foundation</h3>
-                        <p>Classes 9th & 10th</p>
-                    </div>
-                    <div class="course-body">
-                        <p>In-depth preparation for board exams and Olympiads.</p>
-                        <ul>
-                            <li>Computer Science</li>
-                            <li>Board Exam Oriented Test Series</li>
-                            <li>Doubt Clearing Sessions</li>
-                        </ul>
+                <!-- Dropdown: Academic Programs -->
+                <div class="relative group border-r border-slate-700/60">
+                    <button class="px-3 py-3 hover:bg-ignou-blue transition-colors flex items-center gap-1">
+                        Academic Programs <i class="fa-solid fa-chevron-down text-[10px] ml-0.5 text-slate-300"></i>
+                    </button>
+                    <div
+                        class="absolute left-0 top-full w-72 bg-white text-slate-800 shadow-2xl rounded-b-md hidden group-hover:block border-t-2 border-ignou-gold z-50 py-1">
+                        <a href="#programs"
+                            class="block px-4 py-2.5 hover:bg-ignou-lightbg hover:text-ignou-blue border-b border-slate-100">
+                            <strong class="block text-xs text-ignou-darkblue">Middle School Division</strong>
+                            <span class="text-[10px] text-slate-500">Classes 6th to 8th Foundation Core</span>
+                        </a>
+                        <a href="#programs"
+                            class="block px-4 py-2.5 hover:bg-ignou-lightbg hover:text-ignou-blue border-b border-slate-100">
+                            <strong class="block text-xs text-ignou-red">High School Board Batch</strong>
+                            <span class="text-[10px] text-slate-500">Classes 9th & 10th Board Exam Batch</span>
+                        </a>
+                        <a href="#programs" class="block px-4 py-2.5 hover:bg-ignou-lightbg hover:text-ignou-blue">
+                            <strong class="block text-xs text-ignou-blue">Senior Secondary Computer Science</strong>
+                            <span class="text-[10px] text-slate-500">Classes 11th & 12th Python & SQL
+                                Specialization</span>
+                        </a>
                     </div>
                 </div>
 
-                <div class="course-card">
-                    <div class="course-header">
-                        <h3>Senior Secondary Batch</h3>
-                        <p>Classes 11th & 12th</p>
-                    </div>
-                    <div class="course-body">
-                        <p>Advanced coaching for Board Exams & Entrance Tests.</p>
-                        <ul>
-                            <li>Computer Science</li>
-                            <li>Competitive Exam Orientation</li>
-                            <li>Mock Exams & Past Paper Practice</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- GALLERY SECTION -->
-    <section id="gallery" class="reveal">
-        <div class="container">
-            <div class="section-title">
-                <h2>Life at Prerna Classes</h2>
-                <p>Glimpses of our classroom environment and learning activities.</p>
-            </div>
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80" alt="Classroom Interactive Session">
-                    <div class="gallery-caption">Interactive Classroom Sessions</div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80" alt="Student Guided Practice">
-                    <div class="gallery-caption">Focused Study & Regular Tests</div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="Computer Lab Session">
-                    <div class="gallery-caption">Computer Science & Lab Practice</div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80" alt="Personal Doubt Clearing">
-                    <div class="gallery-caption">Personal Doubt Clearing</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- WHATSAPP CHANNEL PROMO SECTION -->
-    <section id="whatsapp-channel" style="background-color: #ffffff;" class="reveal">
-        <div class="container">
-            <div class="whatsapp-channel-card">
-                <h3 style="color: #0f172a; margin-bottom: 8px; font-size: 1.5rem;">📢 Follow PRERNA CLASSES on WhatsApp</h3>
-                <p style="color: #64748b; font-size: 1rem; margin-bottom: 20px;">Scan the QR code below or click the button to join our official channel for real-time announcements, schedules, and study material!</p>
-                
-                <div style="margin-bottom: 20px;">
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://whatsapp.com/channel/0029VbDEFfxDuMRncoJ7df2a" alt="Prerna Classes WhatsApp Channel QR Code" style="border-radius: 8px; border: 1px solid #cbd5e1; padding: 6px; background: #fff;">
-                </div>
-
-                <a href="https://whatsapp.com/channel/0029VbDEFfxDuMRncoJ7df2a" target="_blank" class="btn-channel">
-                    Join WhatsApp Channel
+                <a href="#circulars"
+                    class="px-3 py-3 hover:bg-ignou-blue transition-colors border-r border-slate-700/60">
+                    Circulars & Notices
+                </a>
+                <a href="#cslab" class="px-3 py-3 hover:bg-ignou-blue transition-colors border-r border-slate-700/60">
+                    CS Practical Lab
+                </a>
+                <a href="#whatsapp"
+                    class="px-3 py-3 hover:bg-ignou-blue transition-colors border-r border-slate-700/60">
+                    WhatsApp Broadcast
+                </a>
+                <a href="#services"
+                    class="px-3 py-3 hover:bg-ignou-blue transition-colors border-r border-slate-700/60">
+                    Student Services
+                </a>
+                <a href="#admission-form" class="px-3 py-3 hover:bg-ignou-blue transition-colors">
+                    Online Admissions
                 </a>
             </div>
-        </div>
-    </section>
 
-    <!-- CONTACT SECTION -->
-    <section id="contact" style="background-color: #f1f5f9;" class="reveal">
-        <div class="container">
-            <div class="section-title">
-                <h2>Admissions & Inquiries</h2>
-                <p>Fill out the form below to send an inquiry directly via WhatsApp.</p>
+            <!-- Mobile Hamburger Button -->
+            <div class="lg:hidden flex items-center justify-between w-full py-2.5">
+                <span class="font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 text-ignou-gold">
+                    <i class="fa-solid fa-bars-staggered"></i> Explore Prerna Classes
+                </span>
+                <button id="mobileNavToggle" aria-label="Toggle navigation" aria-controls="mobileNavDrawer"
+                    aria-expanded="false"
+                    class="p-1.5 rounded bg-ignou-blue text-white hover:bg-ignou-gold hover:text-ignou-darkblue focus:outline-none">
+                    <i class="fa-solid fa-bars text-base"></i>
+                </button>
             </div>
+        </div>
 
-            <div class="contact-wrapper">
-                <div>
-                    <h3>Contact Us</h3>
-                    <p style="margin: 15px 0;">Have questions? Reach out to us directly or visit our center.</p>
-                    <div style="margin-top: 25px; line-height: 2;">
-                        <p><strong>📍 Address:</strong> Sarvodaya Nagar, Near Navketan High School, Begusarai-851129</p>
-                        <p><strong>📞 Phone:</strong> +91 8102188049</p>
-                        <p><strong>✉️ Email:</strong> anuragvatsbgs@outlook.com</p>
-                        <p><strong>⏰ Timings:</strong> Mon - Sat: 3:00 PM - 9:00 PM</p>
+        <!-- Mobile Drawer Links -->
+        <div id="mobileNavDrawer"
+            class="hidden lg:hidden bg-ignou-darkblue text-white border-t border-slate-700 px-4 py-3 space-y-1.5 text-xs font-medium">
+            <a href="#home" class="block py-2 border-b border-slate-700/60 hover:text-ignou-gold">Home</a>
+            <a href="#director" class="block py-2 border-b border-slate-700/60 hover:text-ignou-gold">Director's
+                Desk</a>
+            <a href="#programs" class="block py-2 border-b border-slate-700/60 hover:text-ignou-gold">Academic
+                Programs</a>
+            <a href="#circulars" class="block py-2 border-b border-slate-700/60 hover:text-ignou-gold">Circulars &
+                Announcements</a>
+            <a href="#cslab" class="block py-2 border-b border-slate-700/60 hover:text-ignou-gold">Computer Science
+                Practical Lab</a>
+            <a href="#whatsapp" class="block py-2 border-b border-slate-700/60 hover:text-ignou-gold">WhatsApp Broadcast
+                Channel</a>
+            <a href="#admission-form"
+                class="block text-center bg-ignou-gold text-ignou-darkblue font-extrabold py-2 rounded mt-2">Apply for
+                Online Admission</a>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+         5. HERO SECTION: PORTAL BANNER & QUICK ACTION GRID
+         ========================================== -->
+    <section id="home" class="bg-gradient-to-b from-slate-100 to-white py-8 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+                <!-- Left Column (8 cols): Hero Event Carousel / Banner -->
+                <div class="lg:col-span-8 flex flex-col justify-between">
+                    <div class="bg-white border border-slate-300 rounded-lg p-2 shadow-sm relative overflow-hidden">
+
+                        <!-- Carousel Track Container -->
+                        <div id="ignouHeroSlider"
+                            class="relative overflow-hidden rounded border border-slate-200 h-[300px] sm:h-[380px]">
+                            <div id="sliderTrack" class="flex h-full transition-transform duration-500 ease-in-out">
+
+                                <!-- Slide 1 -->
+                                <div class="min-w-full h-full relative shrink-0">
+                                    <img src="home.jpg" alt="Prerna Classes Campus Excellence"
+                                        class="w-full h-full object-cover">
+                                    <div
+                                        class="absolute inset-0 bg-gradient-to-t from-ignou-darkblue via-ignou-darkblue/40 to-transparent p-6 flex flex-col justify-end text-white">
+                                        <span
+                                            class="bg-ignou-gold text-ignou-darkblue font-black text-[10px] px-2 py-0.5 rounded w-max uppercase mb-1">
+                                            Academic Session 2026-27
+                                        </span>
+                                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-1">
+                                            Prerna Classes Begusarai Academic Center
+                                        </h2>
+                                        <p class="text-xs text-slate-200 max-w-xl">
+                                            Structured coaching for Classes 6th to 12th & Senior Secondary Computer
+                                            Science with Python & SQL.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Slide 2 -->
+                                <div class="min-w-full h-full relative shrink-0">
+                                    <img src="home1.jpg" alt="Computer Science Practical Lab"
+                                        class="w-full h-full object-cover">
+                                    <div
+                                        class="absolute inset-0 bg-gradient-to-t from-ignou-darkblue via-ignou-darkblue/40 to-transparent p-6 flex flex-col justify-end text-white">
+                                        <span
+                                            class="bg-emerald-500 text-white font-black text-[10px] px-2 py-0.5 rounded w-max uppercase mb-1">
+                                            CS Practical Training
+                                        </span>
+                                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-1">
+                                            Hands-on Python & RDBMS SQL Workshops
+                                        </h2>
+                                        <p class="text-xs text-slate-200 max-w-xl">
+                                            Guided by Director Anurag Sir (B.Sc CS MDU, MCA IGNOU) with real logic
+                                            building and dataset queries.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Slide 3 -->
+                                <div class="min-w-full h-full relative shrink-0">
+                                    <img src="home3.jpg" alt="Regular Evaluation and Test Series"
+                                        class="w-full h-full object-cover">
+                                    <div
+                                        class="absolute inset-0 bg-gradient-to-t from-ignou-darkblue via-ignou-darkblue/40 to-transparent p-6 flex flex-col justify-end text-white">
+                                        <span
+                                            class="bg-ignou-red text-white font-black text-[10px] px-2 py-0.5 rounded w-max uppercase mb-1">
+                                            Board Exam Special
+                                        </span>
+                                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-1">
+                                            Continuous Weekly Test Series & Doubt Resolution
+                                        </h2>
+                                        <p class="text-xs text-slate-200 max-w-xl">
+                                            Rigorous evaluation aligned with Board patterns for 10th and 12th scholars.
+                                        </p>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Controls -->
+                            <button id="btnPrevSlide" aria-label="Previous Slide"
+                                class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-ignou-darkblue/80 hover:bg-ignou-gold hover:text-ignou-darkblue text-white flex items-center justify-center text-xs transition-colors">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <button id="btnNextSlide" aria-label="Next Slide"
+                                class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-ignou-darkblue/80 hover:bg-ignou-gold hover:text-ignou-darkblue text-white flex items-center justify-center text-xs transition-colors">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <div>
-                    <div id="successAlert" class="alert-success">
-                        Redirecting to WhatsApp...
+                <!-- Right Column (4 cols): OFFICIAL IGNOU-STYLE LOGIN / QUICK ACTION WIDGET -->
+                <div class="lg:col-span-4 flex flex-col justify-between space-y-4">
+
+                    <!-- Student Login Box -->
+                    <div class="bg-white border-2 border-ignou-blue rounded-lg shadow-sm overflow-hidden">
+                        <div
+                            class="bg-ignou-darkblue text-white px-4 py-2.5 flex items-center justify-between border-b border-ignou-gold">
+                            <span
+                                class="font-serif font-bold text-xs uppercase tracking-wide flex items-center gap-1.5">
+                                <i class="fa-solid fa-id-card text-ignou-gold"></i> Scholar Portal Gateway
+                            </span>
+                            <span
+                                class="bg-emerald-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">ACTIVE</span>
+                        </div>
+                        <div class="p-4 space-y-3 text-xs">
+                            <p class="text-slate-600 leading-relaxed text-[11px]">
+                                Access official student dashboard, test performance reports, fee receipts, and
+                                assignment status.
+                            </p>
+                            <a href="https://anuragvatsbgs.pythonanywhere.com/login/?target=client" target="_blank"
+                                rel="noopener noreferrer"
+                                class="w-full bg-ignou-blue hover:bg-ignou-hover text-white font-extrabold py-2.5 px-3 rounded text-center block shadow transition-colors border border-blue-900">
+                                <i class="fa-solid fa-right-to-bracket mr-1.5 text-ignou-gold"></i> Login to Student
+                                Portal
+                            </a>
+                            <div
+                                class="pt-2 border-t border-slate-100 flex justify-between items-center text-[10px] text-slate-500">
+                                <span>Center Code: <strong>PC-851129</strong></span>
+                                <a href="#admission-form" class="text-ignou-blue font-bold hover:underline">New
+                                    Admission?</a>
+                            </div>
+                        </div>
                     </div>
-                    <form id="inquiryForm">
-                        <div class="form-group">
-                            <label for="studentName">Student Name *</label>
-                            <input type="text" id="studentName" required placeholder="Enter student's name">
+
+                    <!-- Instant WhatsApp Channel Widget -->
+                    <div
+                        class="bg-emerald-50 border border-emerald-300 rounded-lg p-3.5 shadow-sm flex items-center justify-between gap-3">
+                        <div class="space-y-0.5">
+                            <span class="text-emerald-800 font-extrabold text-xs block flex items-center gap-1">
+                                <i class="fa-brands fa-whatsapp text-emerald-600"></i> WhatsApp Broadcast
+                            </span>
+                            <span class="text-[10px] text-emerald-700 block">Daily notices & class schedules</span>
                         </div>
-                        <div class="form-group">
-                            <label for="phone">Phone Number *</label>
-                            <input type="tel" id="phone" required placeholder="Enter 10-digit phone number">
+                        <a href="https://whatsapp.com/channel/0029VbDEFfxDuMRncoJ7df2a" target="_blank"
+                            rel="noopener noreferrer"
+                            class="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold px-3 py-1.5 rounded shrink-0 transition-colors shadow">
+                            Join Now
+                        </a>
+                    </div>
+
+                    <!-- Admission Helpline Quick Box -->
+                    <div class="bg-ignou-lightbg border border-slate-300 rounded-lg p-3 text-xs text-center">
+                        <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest block">Helpline
+                            Operating Hours</span>
+                        <span class="font-bold text-ignou-darkblue text-xs block mt-0.5">Monday – Saturday: 03:00 PM –
+                            09:00 PM IST</span>
+                        <a href="tel:+918102188049"
+                            class="text-ignou-red font-black text-xs hover:underline block mt-1">
+                            <i class="fa-solid fa-phone text-[10px]"></i> +91 8102188049
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. IGNOU-STYLE QUICK LINKS GRID (ICON CARDS)
+         ========================================== -->
+    <section class="py-10 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <h2 class="font-serif text-2xl font-bold text-ignou-darkblue uppercase tracking-tight">Key Institutional
+                    Portals</h2>
+                <div class="w-16 h-1 bg-ignou-gold mx-auto mt-2"></div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+
+                <!-- Link 1 -->
+                <a href="#programs"
+                    class="ignou-card-hover bg-ignou-lightbg border border-slate-200 rounded-lg p-4 text-center group block">
+                    <div
+                        class="w-11 h-11 bg-white text-ignou-blue rounded-full mx-auto flex items-center justify-center text-lg shadow-xs group-hover:bg-ignou-blue group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <span class="block font-bold text-xs text-ignou-darkblue mt-2">Programs & Courses</span>
+                    <span class="block text-[10px] text-slate-500 mt-0.5">Class 6th to 12th</span>
+                </a>
+
+                <!-- Link 2 -->
+                <a href="#cslab"
+                    class="ignou-card-hover bg-ignou-lightbg border border-slate-200 rounded-lg p-4 text-center group block">
+                    <div
+                        class="w-11 h-11 bg-white text-ignou-blue rounded-full mx-auto flex items-center justify-center text-lg shadow-xs group-hover:bg-ignou-blue group-hover:text-white transition-colors">
+                        <i class="fa-brands fa-python"></i>
+                    </div>
+                    <span class="block font-bold text-xs text-ignou-darkblue mt-2">Python & SQL Lab</span>
+                    <span class="block text-[10px] text-slate-500 mt-0.5">Practical CS</span>
+                </a>
+
+                <!-- Link 3 -->
+                <a href="#circulars"
+                    class="ignou-card-hover bg-ignou-lightbg border border-slate-200 rounded-lg p-4 text-center group block">
+                    <div
+                        class="w-11 h-11 bg-white text-ignou-blue rounded-full mx-auto flex items-center justify-center text-lg shadow-xs group-hover:bg-ignou-blue group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                    </div>
+                    <span class="block font-bold text-xs text-ignou-darkblue mt-2">Downloads & Circulars</span>
+                    <span class="block text-[10px] text-slate-500 mt-0.5">Syllabus & Tests</span>
+                </a>
+
+                <!-- Link 4 -->
+                <a href="#director"
+                    class="ignou-card-hover bg-ignou-lightbg border border-slate-200 rounded-lg p-4 text-center group block">
+                    <div
+                        class="w-11 h-11 bg-white text-ignou-blue rounded-full mx-auto flex items-center justify-center text-lg shadow-xs group-hover:bg-ignou-blue group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <span class="block font-bold text-xs text-ignou-darkblue mt-2">Director's Message</span>
+                    <span class="block text-[10px] text-slate-500 mt-0.5">Anurag Sir</span>
+                </a>
+
+                <!-- Link 5 -->
+                <a href="https://anuragvatsbgs.pythonanywhere.com/login/?target=client" target="_blank"
+                    rel="noopener noreferrer"
+                    class="ignou-card-hover bg-ignou-lightbg border border-slate-200 rounded-lg p-4 text-center group block">
+                    <div
+                        class="w-11 h-11 bg-white text-ignou-blue rounded-full mx-auto flex items-center justify-center text-lg shadow-xs group-hover:bg-ignou-blue group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <span class="block font-bold text-xs text-ignou-darkblue mt-2">Scholar Verification</span>
+                    <span class="block text-[10px] text-slate-500 mt-0.5">Portal Login</span>
+                </a>
+
+                <!-- Link 6 -->
+                <a href="#admission-form"
+                    class="ignou-card-hover bg-ignou-lightbg border border-slate-200 rounded-lg p-4 text-center group block">
+                    <div
+                        class="w-11 h-11 bg-white text-ignou-blue rounded-full mx-auto flex items-center justify-center text-lg shadow-xs group-hover:bg-ignou-blue group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+                    <span class="block font-bold text-xs text-ignou-darkblue mt-2">Online Inquiry</span>
+                    <span class="block text-[10px] text-slate-500 mt-0.5">Direct WhatsApp</span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         7. OFFICIAL NOTICES & CIRCULARS LIST SECTION
+         ========================================== -->
+    <section id="circulars" class="py-14 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+                <!-- Left (8 cols): Circulars Tabbed Table -->
+                <div class="lg:col-span-8 bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
+                    <div class="flex justify-between items-center border-b-2 border-ignou-darkblue pb-3 mb-4">
+                        <h3
+                            class="font-serif text-lg font-bold text-ignou-darkblue uppercase tracking-tight flex items-center gap-2">
+                            <i class="fa-solid fa-bullhorn text-ignou-red"></i> Notices & Announcements
+                        </h3>
+                        <span class="text-[11px] font-bold text-slate-500">Center Code: PC-851129</span>
+                    </div>
+
+                    <!-- List of Notices -->
+                    <div class="divide-y divide-slate-200 text-xs">
+
+                        <!-- Item 1 -->
+                        <div
+                            class="py-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 hover:bg-slate-50 transition-colors p-2 rounded">
+                            <div class="space-y-0.5">
+                                <span
+                                    class="bg-ignou-red text-white text-[9px] font-bold px-1.5 py-0.5 rounded uppercase mr-2">New</span>
+                                <a href="#admission-form"
+                                    class="font-bold text-ignou-darkblue hover:text-ignou-red text-xs">
+                                    Commencement of Admissions for Academic Batch 2026-27 (Classes 6th to 12th)
+                                </a>
+                                <p class="text-[11px] text-slate-500">Includes details regarding batch timings, fee
+                                    structure, and scholarship tests.</p>
+                            </div>
+                            <span class="text-[10px] text-slate-400 font-mono shrink-0">Nov 2026</span>
                         </div>
-                        <div class="form-group">
-                            <label for="grade">Select Class / Grade *</label>
-                            <select id="grade" required>
-                                <option value="">-- Choose Class --</option>
-                                <option value="Class 6th - 8th">Class 6th - 8th</option>
-                                <option value="Class 9th - 10th">Class 9th - 10th</option>
-                                <option value="Class 11th - 12th">Class 11th - 12th</option>
-                            </select>
+
+                        <!-- Item 2 -->
+                        <div
+                            class="py-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 hover:bg-slate-50 transition-colors p-2 rounded">
+                            <div class="space-y-0.5">
+                                <span
+                                    class="bg-ignou-blue text-white text-[9px] font-bold px-1.5 py-0.5 rounded uppercase mr-2">Assessment</span>
+                                <a href="#admission-form"
+                                    class="font-bold text-ignou-darkblue hover:text-ignou-red text-xs">
+                                    Saturday Board Pattern Test Series & Weekly Performance Evaluation Schedule
+                                </a>
+                                <p class="text-[11px] text-slate-500">Mandatory evaluation for Class 10th & Class 12th
+                                    Science/CS candidates.</p>
+                            </div>
+                            <span class="text-[10px] text-slate-400 font-mono shrink-0">Weekly</span>
                         </div>
-                        <div class="form-group">
-                            <label for="message">Message / Questions</label>
-                            <textarea id="message" rows="3" placeholder="Tell us what you're looking for..."></textarea>
+
+                        <!-- Item 3 -->
+                        <div
+                            class="py-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 hover:bg-slate-50 transition-colors p-2 rounded">
+                            <div class="space-y-0.5">
+                                <span
+                                    class="bg-emerald-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded uppercase mr-2">CS
+                                    Practical</span>
+                                <a href="#cslab" class="font-bold text-ignou-darkblue hover:text-ignou-red text-xs">
+                                    Senior Secondary Computer Science Python Programming & RDBMS SQL Lab Manual
+                                </a>
+                                <p class="text-[11px] text-slate-500">Code repository, SQL practice tables, and
+                                    practical record handbook guidelines.</p>
+                            </div>
+                            <span class="text-[10px] text-slate-400 font-mono shrink-0">Updated</span>
                         </div>
-                        <button type="submit" class="btn-submit">Submit via WhatsApp</button>
+
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-right">
+                        <a href="https://whatsapp.com/channel/0029VbDEFfxDuMRncoJ7df2a" target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-xs font-bold text-ignou-blue hover:underline inline-flex items-center gap-1">
+                            View All Circulars on WhatsApp Channel <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right (4 cols): STUDENT SUPPORT & HELPDESK -->
+                <div class="lg:col-span-4 space-y-4">
+
+                    <!-- Alert Box -->
+                    <div
+                        class="bg-amber-50 border-l-4 border-ignou-gold p-4 rounded-r-lg shadow-xs border border-amber-200">
+                        <h4
+                            class="font-serif font-bold text-xs text-amber-900 uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-600"></i> Important Candidate Advisory
+                        </h4>
+                        <p class="text-[11px] text-amber-900 leading-relaxed">
+                            Students are advised to verify their registration details on the <strong>Prerna Student
+                                Portal</strong>. For any discrepancies in batch enrollment or subject selection, contact
+                            the center helpline immediately.
+                        </p>
+                    </div>
+
+                    <!-- Direct Portal Access Card -->
+                    <div
+                        class="bg-ignou-darkblue text-white p-5 rounded-lg shadow-md border-t-4 border-ignou-gold space-y-3">
+                        <h4
+                            class="font-serif font-bold text-sm text-white flex items-center gap-2 border-b border-slate-700 pb-2">
+                            <i class="fa-solid fa-laptop-code text-ignou-gold"></i> Quick Student Services
+                        </h4>
+                        <ul class="space-y-2 text-xs text-slate-200">
+                            <li>
+                                <a href="https://anuragvatsbgs.pythonanywhere.com/login/?target=client" target="_blank"
+                                    rel="noopener noreferrer" class="hover:text-ignou-gold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-chevron-right text-[9px] text-ignou-gold"></i> Student
+                                    Dashboard Login
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://whatsapp.com/channel/0029VbDEFfxDuMRncoJ7df2a" target="_blank"
+                                    rel="noopener noreferrer" class="hover:text-ignou-gold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-chevron-right text-[9px] text-ignou-gold"></i> WhatsApp
+                                    Announcement Channel
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#admission-form" class="hover:text-ignou-gold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-chevron-right text-[9px] text-ignou-gold"></i> Online
+                                    Admission Inquiry
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         8. DIRECTOR'S DESK (FORMAL INSTITUTIONAL PROFILE)
+         ========================================== -->
+    <section id="director" class="py-16 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="border-b-2 border-ignou-darkblue pb-2 mb-8 flex justify-between items-end">
+                <div>
+                    <span class="text-ignou-red text-xs font-bold uppercase tracking-widest block">Institutional
+                        Leadership</span>
+                    <h2 class="font-serif text-2xl font-black text-ignou-darkblue uppercase">Director's Message & Vision
+                    </h2>
+                </div>
+                <span class="hidden sm:inline-block text-xs font-serif italic text-slate-500">Prerna Classes
+                    Begusarai</span>
+            </div>
+
+            <div
+                class="bg-ignou-lightbg border border-slate-300 rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-sm">
+
+                <!-- Left Profile Block -->
+                <div
+                    class="lg:col-span-4 bg-ignou-darkblue text-white p-8 text-center flex flex-col items-center justify-center border-r border-slate-700">
+                    <div class="w-40 h-40 rounded-full overflow-hidden border-4 border-ignou-gold shadow-md mb-4">
+                        <img src="director.png" alt="Director Anurag Sir" class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/400x400/003366/ffffff?text=Anurag+Sir'">
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-white">ANURAG SIR</h3>
+                    <p class="text-ignou-gold text-xs font-bold uppercase tracking-wider mt-0.5">Founder & Academic
+                        Director</p>
+
+                    <!-- Academic Credentials Box -->
+                    <div class="mt-4 pt-4 border-t border-slate-700 w-full text-center space-y-1 text-xs">
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-slate-300 block">Academic
+                            Qualifications</span>
+                        <p class="font-mono text-slate-100">B.Sc Computer Science (MDU)</p>
+                        <p class="font-mono text-slate-100">MCA (IGNOU)</p>
+                        <span
+                            class="inline-block bg-ignou-blue text-slate-200 text-[10px] font-bold px-2 py-0.5 rounded mt-2">
+                            Begusarai Center Head
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right Message Content -->
+                <div class="lg:col-span-8 p-8 sm:p-10 flex flex-col justify-between space-y-6 bg-white">
+                    <div class="space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <div
+                            class="bg-amber-50 border-l-4 border-ignou-gold p-4 rounded-r-lg italic font-serif text-slate-800 text-sm">
+                            "Education is not merely the accumulation of facts, but the systematic cultivation of
+                            logical thinking, conceptual clarity, and disciplined practice. At Prerna Classes, we bridge
+                            foundational academic subjects with modern technological competence."
+                        </div>
+
+                        <p>
+                            At <strong>Prerna Classes Begusarai</strong>, our academic methodology centers around
+                            individual student attention and structured guidance. Whether preparing high school scholars
+                            for Board examinations or training senior secondary students in Computer Science logic,
+                            Python scripting, and SQL databases, our curriculum ensures that scholars build lasting
+                            confidence.
+                        </p>
+
+                        <p>
+                            We invite parents and students to experience our disciplined learning environment and
+                            dedicated academic support.
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <span class="font-serif font-bold text-xs text-ignou-darkblue block">Anurag Sir</span>
+                            <span class="text-[11px] text-slate-500">Founder & Director, Prerna Classes
+                                (Begusarai)</span>
+                        </div>
+                        <a href="#admission-form"
+                            class="bg-ignou-darkblue hover:bg-ignou-blue text-white text-xs font-bold px-4 py-2 rounded shadow transition-colors border border-ignou-gold">
+                            Request Counseling & Demo Session
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         9. PROGRAM & COURSE CATALOG GRID
+         ========================================== -->
+    <section id="programs" class="py-16 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-ignou-red text-xs font-bold uppercase tracking-widest block mb-1">Academic
+                    Offerings</span>
+                <h2 class="font-serif text-3xl font-black text-ignou-darkblue uppercase">Program & Course Catalog</h2>
+                <p class="text-slate-600 text-xs mt-1">Structured curriculum designed in accordance with CBSE and State
+                    Board standards.</p>
+                <div class="w-16 h-1 bg-ignou-gold mx-auto mt-2"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Program 1: Middle School -->
+                <div
+                    class="bg-white border border-slate-300 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between border-t-4 border-t-ignou-blue">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <span
+                                class="bg-ignou-lightbg text-ignou-blue text-[10px] font-bold px-2.5 py-1 rounded border border-blue-200 uppercase">
+                                Middle School
+                            </span>
+                            <span class="text-[11px] font-bold text-slate-400">Classes 6th - 8th</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-ignou-darkblue mb-2">Foundation Academic Program
+                        </h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                            Strengthening core fundamentals in Mathematics, Science, and Computer basics with regular
+                            evaluation and worksheets.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-700 border-t border-slate-100 pt-3">
+                            <li class="flex items-center gap-2"><i
+                                    class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Mathematics &
+                                General Science</li>
+                            <li class="flex items-center gap-2"><i
+                                    class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Computer Science
+                                Fundamentals</li>
+                            <li class="flex items-center gap-2"><i
+                                    class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Homework
+                                Assistance & Weekly Tests</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center text-xs">
+                        <span class="font-bold text-ignou-darkblue">Session 2026-27</span>
+                        <a href="#admission-form" class="text-ignou-blue font-bold hover:underline">Enroll Now
+                            &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Program 2: High School -->
+                <div
+                    class="bg-white border border-slate-300 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between border-t-4 border-t-ignou-red">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <span
+                                class="bg-red-50 text-ignou-red text-[10px] font-bold px-2.5 py-1 rounded border border-red-200 uppercase">
+                                High School
+                            </span>
+                            <span class="text-[11px] font-bold text-slate-400">Classes 9th - 10th</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-ignou-darkblue mb-2">Board Examination Batch</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                            Rigorous preparation for Board examinations with a focused approach to STEM subjects and
+                            Computer
+                            Applications.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-700 border-t border-slate-100 pt-3">
+                            <li class="flex items-center gap-2"><i
+                                    class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Science, Math &
+                                Computer Theory</li>
+                            <li class="flex items-center gap-2"><i
+                                    class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Saturday Board
+                                Pattern Mock Tests</li>
+                            <li class="flex items-center gap-2"><i
+                                    class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Topic-wise Doubt
+                                Sessions</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center text-xs">
+                        <span class="font-bold text-ignou-darkblue">Session 2026-27</span>
+                        <a href="#admission-form" class="text-ignou-red font-bold hover:underline">Enroll Now &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Program 3: Senior Secondary CS -->
+                <div
+                    class="bg-white border border-slate-300 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between border-t-4 border-t-ignou-gold">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <span
+                                class="bg-amber-50 text-amber-800 text-[10px] font-bold px-2.5 py-1 rounded border border-amber-200 uppercase">
+                                Senior Secondary CS
+                            </span>
+                            <span class="text-[11px] font-bold text-slate-400">Classes 11th - 12th</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-ignou-darkblue mb-2">Python & SQL Specialization
+                        </h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                            Advanced coaching for Python programming, Relational Database SQL queries, Networking, and
+                            Practical Exams.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-700 border-t border-slate-100 pt-3">
+                            <li class="flex items-center gap-2"><i
+                                    class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Python
+                                Programming & Logic</li>
+                            <li class="flex items-center gap-2"><i
+                                    class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> RDBMS SQL Queries
+                                & Lab Practical</li>
+                            <li class="flex items-center gap-2"><i
+                                    class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Past 10 Years
+                                Question Analysis</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center text-xs">
+                        <span class="font-bold text-ignou-darkblue">Session 2026-27</span>
+                        <a href="#admission-form" class="text-ignou-blue font-bold hover:underline">Enroll Now
+                            &rarr;</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         10. COMPUTER SCIENCE PRACTICAL LAB DEMO BLOCK
+         ========================================== -->
+    <section id="cslab" class="py-16 bg-ignou-darkblue text-white border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+                <!-- Left CS Text -->
+                <div class="lg:col-span-6 space-y-4">
+                    <span
+                        class="bg-ignou-gold text-ignou-darkblue text-[10px] font-black px-2.5 py-1 rounded uppercase tracking-wider">
+                        Technical Competence
+                    </span>
+                    <h2 class="font-serif text-3xl font-bold text-white">
+                        Practical Computer Science & Python Programming Lab
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Under the direct guidance of Director Anurag Sir (B.Sc CS MDU, MCA IGNOU), students build
+                        concrete practical expertise in writing algorithms, debugging Python code, and querying
+                        relational database management systems (RDBMS).
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4 pt-2 text-xs">
+                        <div class="p-3 bg-slate-900/60 border border-slate-700 rounded-lg">
+                            <i class="fa-brands fa-python text-ignou-gold text-2xl mb-1"></i>
+                            <h4 class="font-bold text-white">Python Core & OOPs</h4>
+                            <span class="text-[10px] text-slate-400">Data structures & logic</span>
+                        </div>
+                        <div class="p-3 bg-slate-900/60 border border-slate-700 rounded-lg">
+                            <i class="fa-solid fa-database text-emerald-400 text-2xl mb-1"></i>
+                            <h4 class="font-bold text-white">SQL & Relational DB</h4>
+                            <span class="text-[10px] text-slate-400">Schema design & queries</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Live Code Window -->
+                <div class="lg:col-span-6">
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden shadow-2xl">
+                        <div
+                            class="bg-slate-900 px-4 py-2 border-b border-slate-800 flex justify-between items-center text-xs font-mono text-slate-400">
+                            <span>prerna_academic_core.py</span>
+                            <span class="text-emerald-400 text-[10px]">Python 3.11</span>
+                        </div>
+                        <div class="p-5 font-mono text-xs text-slate-300 space-y-1.5 overflow-x-auto">
+                            <p class="text-slate-500"># Prerna Classes Begusarai - CS Execution Core</p>
+                            <p><span class="text-ignou-red">class</span> <span
+                                    class="text-ignou-gold">PrernaScholar</span>:</p>
+                            <p class="pl-4"><span class="text-ignou-red">def</span> <span
+                                    class="text-blue-400">__init__</span>(self, scholar_name, grade):</p>
+                            <p class="pl-8">self.motto = <span class="text-emerald-400">"BELIEVE LEARN SUCCEED"</span>
+                            </p>
+                            <p class="pl-8">self.grade = grade</p>
+                            <br>
+                            <p class="pl-4"><span class="text-ignou-red">def</span> <span
+                                    class="text-blue-400">execute_board_success</span>(self):</p>
+                            <p class="pl-8"><span class="text-ignou-red">return</span> <span
+                                    class="text-emerald-400">f"{self.grade}: Ready for Board Distinction!"</span></p>
+                            <br>
+                            <p>scholar = PrernaScholar(<span class="text-emerald-400">"Begusarai Student"</span>, <span
+                                    class="text-emerald-400">"Class 12 CS"</span>)</p>
+                            <p><span class="text-ignou-red">print</span>(scholar.execute_board_success())</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         11. ONLINE ADMISSION INQUIRY FORM (WHATSAPP ROUTING)
+         ========================================== -->
+    <section id="admission-form" class="py-16 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-ignou-red text-xs font-bold uppercase tracking-widest block mb-1">Direct Registration
+                    Desk</span>
+                <h2 class="font-serif text-3xl font-black text-ignou-darkblue uppercase">Online Admission & Inquiry Desk
+                </h2>
+                <p class="text-slate-600 text-xs mt-1">Submit student details below for instant WhatsApp routing to our
+                    administrative desk.</p>
+                <div class="w-16 h-1 bg-ignou-gold mx-auto mt-2"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+                <!-- Left Campus Details Card -->
+                <div
+                    class="lg:col-span-5 bg-ignou-darkblue text-white p-8 rounded-lg shadow-md flex flex-col justify-between border-t-4 border-ignou-gold">
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-white border-b border-slate-700 pb-3 mb-6">
+                            Campus Office Contact
+                        </h3>
+
+                        <div class="space-y-4 text-xs">
+                            <div class="flex items-start space-x-3">
+                                <i class="fa-solid fa-location-dot text-ignou-gold text-sm mt-0.5"></i>
+                                <div>
+                                    <strong class="block text-white">Begusarai Study Center:</strong>
+                                    <span class="text-slate-300">Sarvodaya Nagar, Near Navketan High School,
+                                        Begusarai-851129, Bihar</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3">
+                                <i class="fa-solid fa-phone text-emerald-400 text-sm mt-0.5"></i>
+                                <div>
+                                    <strong class="block text-white">Helpline Telephone / WhatsApp:</strong>
+                                    <span class="text-slate-300">+91 8102188049</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3">
+                                <i class="fa-solid fa-envelope text-ignou-gold text-sm mt-0.5"></i>
+                                <div>
+                                    <strong class="block text-white">Email:</strong>
+                                    <span class="text-slate-300">anuragvatsbgs@outlook.com</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3">
+                                <i class="fa-solid fa-clock text-amber-300 text-sm mt-0.5"></i>
+                                <div>
+                                    <strong class="block text-white">Office Hours:</strong>
+                                    <span class="text-slate-300">Monday to Saturday: 03:00 PM – 09:00 PM IST</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-slate-700">
+                        <span class="text-[10px] text-slate-400 uppercase font-bold tracking-widest block">PRERNA
+                            CLASSES</span>
+                        <span class="text-xs text-ignou-gold font-bold">Center Code: PC-851129</span>
+                    </div>
+                </div>
+
+                <!-- Right Form Box -->
+                <div class="lg:col-span-7 bg-slate-50 border border-slate-300 p-8 rounded-lg shadow-sm">
+
+                    <div id="formAlert"
+                        class="hidden p-3 mb-4 bg-emerald-100 text-emerald-800 text-xs rounded border border-emerald-300 font-bold">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Form submitted! Redirecting to WhatsApp desk...
+                    </div>
+
+                    <form id="ignouInquiryForm" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-ignou-darkblue mb-1">Student Name
+                                    *</label>
+                                <input type="text" id="stuName" required placeholder="Full Name"
+                                    class="w-full px-3 py-2 bg-white border border-slate-300 rounded text-xs focus:outline-none focus:border-ignou-blue">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-ignou-darkblue mb-1">Contact Number
+                                    *</label>
+                                <input type="tel" id="stuPhone" required placeholder="10-digit mobile"
+                                    class="w-full px-3 py-2 bg-white border border-slate-300 rounded text-xs focus:outline-none focus:border-ignou-blue">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-ignou-darkblue mb-1">Grade / Class
+                                    *</label>
+                                <select id="stuClass" required
+                                    class="w-full px-3 py-2 bg-white border border-slate-300 rounded text-xs focus:outline-none focus:border-ignou-blue">
+                                    <option value="" disabled selected>Select Grade</option>
+                                    <option value="Class 6">Class 6th</option>
+                                    <option value="Class 7">Class 7th</option>
+                                    <option value="Class 8">Class 8th</option>
+                                    <option value="Class 9">Class 9th</option>
+                                    <option value="Class 10">Class 10th</option>
+                                    <option value="Class 11">Class 11th</option>
+                                    <option value="Class 12">Class 12th</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-ignou-darkblue mb-1">Subject
+                                    Focus</label>
+                                <select id="stuSubject"
+                                    class="w-full px-3 py-2 bg-white border border-slate-300 rounded text-xs focus:outline-none focus:border-ignou-blue">
+                                    <option value="All Core Subjects">All Core Subjects</option>
+                                    <option value="Computer Science & Python">Computer Science & Python</option>
+                                    <option value="Mathematics & Science">Mathematics & Science</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-ignou-darkblue mb-1">Message / Inquiry
+                                Details</label>
+                            <textarea id="stuMessage" rows="3"
+                                placeholder="Specify questions or request counseling timing..."
+                                class="w-full px-3 py-2 bg-white border border-slate-300 rounded text-xs focus:outline-none focus:border-ignou-blue"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 rounded text-xs shadow transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> Submit Inquiry via WhatsApp
+                        </button>
                     </form>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Prerna Classes. All rights reserved.</p>
+    <!-- ==========================================
+         12. FORMAL IGNOU-STYLE FOOTER
+         ========================================== -->
+    <footer class="bg-ignou-darkblue text-slate-300 text-xs border-t-4 border-ignou-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <!-- Col 1: Institutional Intro -->
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-3">
+                        <img src="logo.png" alt="Prerna Classes Logo" class="h-10 w-auto"
+                            onerror="this.src='https://placehold.co/80x80/003366/ffffff?text=PC'">
+                        <span class="font-serif text-base font-bold text-white uppercase">PRERNA CLASSES</span>
+                    </div>
+                    <p class="text-[11px] text-slate-300 leading-relaxed">
+                        A student-focused coaching centre in Begusarai dedicated to conceptual clarity, STEM excellence,
+                        and
+                        Senior Secondary Computer Science education.
+                    </p>
+                    <p class="text-ignou-gold text-[11px] font-bold">
+                        ★ BELIEVE • LEARN • SUCCEED ★
+                    </p>
+                </div>
+
+                <!-- Col 2: Academic Offerings -->
+                <div>
+                    <h4
+                        class="font-serif font-bold text-white uppercase text-xs tracking-wider mb-3 border-b border-slate-700 pb-1">
+                        Academic Programs</h4>
+                    <ul class="space-y-2 text-[11px]">
+                        <li><a href="#programs" class="hover:text-ignou-gold transition-colors">Middle School Foundation
+                                (6-8)</a></li>
+                        <li><a href="#programs" class="hover:text-ignou-gold transition-colors">High School Board Batch
+                                (9-10)</a></li>
+                        <li><a href="#programs" class="hover:text-ignou-gold transition-colors">Senior Secondary CS
+                                (11-12)</a></li>
+                        <li><a href="#cslab" class="hover:text-ignou-gold transition-colors">Python Programming & SQL
+                                Lab</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Quick Portals -->
+                <div>
+                    <h4
+                        class="font-serif font-bold text-white uppercase text-xs tracking-wider mb-3 border-b border-slate-700 pb-1">
+                        Scholar Services</h4>
+                    <ul class="space-y-2 text-[11px]">
+                        <li><a href="https://anuragvatsbgs.pythonanywhere.com/login/?target=client" target="_blank"
+                                rel="noopener noreferrer" class="hover:text-ignou-gold transition-colors">Student Portal
+                                Login</a></li>
+                        <li><a href="https://whatsapp.com/channel/0029VbDEFfxDuMRncoJ7df2a" target="_blank"
+                                rel="noopener noreferrer" class="hover:text-ignou-gold transition-colors">WhatsApp
+                                Announcement Channel</a></li>
+                        <li><a href="#circulars" class="hover:text-ignou-gold transition-colors">Official Notice
+                                Circulars</a></li>
+                        <li><a href="#admission-form" class="hover:text-ignou-gold transition-colors">Online Admission
+                                Inquiry</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Campus Address -->
+                <div>
+                    <h4
+                        class="font-serif font-bold text-white uppercase text-xs tracking-wider mb-3 border-b border-slate-700 pb-1">
+                        Campus Address</h4>
+                    <p class="text-[11px] text-slate-300 mb-1">Sarvodaya Nagar, Begusarai-851129, Bihar</p>
+                    <p class="text-[11px] text-slate-300 mb-1"><i class="fa-solid fa-phone text-ignou-gold mr-1"></i>
+                        +91 8102188049</p>
+                    <p class="text-[11px] text-slate-300"><i class="fa-solid fa-envelope text-emerald-400 mr-1"></i>
+                        anuragvatsbgs@outlook.com</p>
+                </div>
+
+            </div>
+
+            <!-- Bottom Line -->
+            <div
+                class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-400 gap-2">
+                <p>&copy; 2026 Prerna Classes Begusarai (Center Code: PC-851129). All Rights Reserved.</p>
+                <p>Academic Director: Anurag Sir (B.Sc CS MDU, MCA IGNOU)</p>
+            </div>
         </div>
     </footer>
 
-    <!-- JAVASCRIPT -->
+    <!-- ==========================================
+         INTERACTIVE JAVASCRIPT LOGIC
+         ========================================== -->
     <script>
-        // Mobile Navigation Toggle
-        const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
+        // 1. Accessibility Font Resizer Logic
+        let fontScale = 100;
+        const btnFontDec = document.getElementById('btnFontDec');
+        const btnFontReset = document.getElementById('btnFontReset');
+        const btnFontInc = document.getElementById('btnFontInc');
 
-        menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('active');
-            navLinks.classList.toggle('active');
-        });
+        if (btnFontDec) btnFontDec.addEventListener('click', () => { if (fontScale > 85) { fontScale -= 5; document.documentElement.style.fontSize = fontScale + '%'; } });
+        if (btnFontReset) btnFontReset.addEventListener('click', () => { fontScale = 100; document.documentElement.style.fontSize = '100%'; });
+        if (btnFontInc) btnFontInc.addEventListener('click', () => { if (fontScale < 120) { fontScale += 5; document.documentElement.style.fontSize = fontScale + '%'; } });
 
-        // Close menu when clicking any link on mobile
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                menuToggle.classList.remove('active');
-                navLinks.classList.remove('active');
+        // 2. Mobile Drawer Navigation Toggle
+        const mobileNavToggle = document.getElementById('mobileNavToggle');
+        const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+        if (mobileNavToggle && mobileNavDrawer) {
+            mobileNavToggle.addEventListener('click', () => {
+                const isOpen = !mobileNavDrawer.classList.contains('hidden');
+                mobileNavDrawer.classList.toggle('hidden');
+                mobileNavToggle.setAttribute('aria-expanded', String(!isOpen));
             });
-        });
-
-        // Intersection Observer for Scroll Animations
-        const observerOptions = {
-            root: null,
-            threshold: 0.15,
-            rootMargin: "0px 0px -50px 0px"
-        };
-
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    observer.unobserve(entry.target);
-                }
+            mobileNavDrawer.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNavDrawer.classList.add('hidden');
+                    mobileNavToggle.setAttribute('aria-expanded', 'false');
+                });
             });
-        }, observerOptions);
+        }
 
-        document.querySelectorAll('.reveal').forEach(section => {
-            revealObserver.observe(section);
-        });
+        // 3. Hero Carousel Slider Engine
+        const sliderTrack = document.getElementById('sliderTrack');
+        const btnPrevSlide = document.getElementById('btnPrevSlide');
+        const btnNextSlide = document.getElementById('btnNextSlide');
 
-        // Smooth scrolling for internal navigation links (ignoring external links)
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                const targetId = this.getAttribute('href');
-                if (targetId !== '#') {
-                    e.preventDefault();
-                    const target = document.querySelector(targetId);
-                    if (target) {
-                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                }
-            });
-        });
+        let currentSlide = 0;
+        const totalSlides = sliderTrack ? sliderTrack.children.length : 0;
 
-        // Send Inquiry via WhatsApp
-        const form = document.getElementById('inquiryForm');
-        const alertBox = document.getElementById('successAlert');
-
-        form.addEventListener('submit', function (e) {
-            e.preventDefault();
-
-            const name = document.getElementById('studentName').value;
-            const phone = document.getElementById('phone').value;
-            const grade = document.getElementById('grade').value;
-            const message = document.getElementById('message').value;
-
-            // Target WhatsApp Number
-            const whatsappNumber = "918102188049"; 
-
-            // Format message content
-            let messageText = `*New Admission Inquiry - Prerna Classes*%0A%0A`;
-            messageText += `*Student Name:* ${encodeURIComponent(name)}%0A`;
-            messageText += `*Phone:* ${encodeURIComponent(phone)}%0A`;
-            messageText += `*Class:* ${encodeURIComponent(grade)}%0A`;
-            
-            if(message.trim() !== "") {
-                messageText += `*Message:* ${encodeURIComponent(message)}`;
+        function updateSliderPosition() {
+            if (sliderTrack) {
+                sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
             }
+        }
 
-            // Show alert box
-            alertBox.style.display = 'block';
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSliderPosition();
+        }
 
-            // Open WhatsApp link in a new tab
-            window.open(`https://wa.me/${whatsappNumber}?text=${messageText}`, '_blank');
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSliderPosition();
+        }
 
-            // Reset form
-            form.reset();
+        if (btnNextSlide) btnNextSlide.addEventListener('click', nextSlide);
+        if (btnPrevSlide) btnPrevSlide.addEventListener('click', prevSlide);
 
-            setTimeout(() => {
-                alertBox.style.display = 'none';
-            }, 4000);
-        });
+        // Auto slide timer
+        if (totalSlides > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            let slideTimer = setInterval(nextSlide, 5500);
+            const slider = document.getElementById('ignouHeroSlider');
+            if (slider) {
+                slider.addEventListener('mouseenter', () => clearInterval(slideTimer));
+                slider.addEventListener('mouseleave', () => { slideTimer = setInterval(nextSlide, 5500); });
+                slider.addEventListener('focusin', () => clearInterval(slideTimer));
+                slider.addEventListener('focusout', () => { slideTimer = setInterval(nextSlide, 5500); });
+            }
+        }
+
+        // 4. WhatsApp Admission Form Submission Handler
+        const ignouInquiryForm = document.getElementById('ignouInquiryForm');
+        const formAlert = document.getElementById('formAlert');
+
+        if (ignouInquiryForm) {
+            ignouInquiryForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('stuName').value.trim();
+                const phone = document.getElementById('stuPhone').value.trim();
+                const studentClass = document.getElementById('stuClass').value;
+                const subject = document.getElementById('stuSubject').value;
+                const msg = document.getElementById('stuMessage').value.trim();
+
+                const whatsappText = `*PRERNA CLASSES (CENTER CODE PC-851129) - ADMISSION INQUIRY*%0A` +
+                    `-----------------------------------%0A` +
+                    `*Student Name:* ${encodeURIComponent(name)}%0A` +
+                    `*Contact Mobile:* ${encodeURIComponent(phone)}%0A` +
+                    `*Grade / Class:* ${encodeURIComponent(studentClass)}%0A` +
+                    `*Subject Preference:* ${encodeURIComponent(subject)}%0A` +
+                    `*Note:* ${encodeURIComponent(msg || 'N/A')}%0A` +
+                    `-----------------------------------%0A` +
+                    `_Motto: BELIEVE • LEARN • SUCCEED_`;
+
+                if (formAlert) formAlert.classList.remove('hidden');
+
+                setTimeout(() => {
+                    window.open(`https://wa.me/918102188049?text=${whatsappText}`, '_blank');
+                    if (formAlert) formAlert.classList.add('hidden');
+                    ignouInquiryForm.reset();
+                }, 1000);
+            });
+        }
     </script>
 </body>
 
